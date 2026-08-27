@@ -10,6 +10,19 @@ const heroBanner = document.getElementById('hero-banner');
 const card1Guest = document.getElementById('card-1-guest');
 const card1Dashboard = document.getElementById('card-1-dashboard');
 
+// Mobile Navigation Elements
+const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+const mobileNavPanel = document.getElementById('mobile-nav-panel');
+const mobileGuestLinks = document.getElementById('mobile-guest-links');
+const mobileDashboardLinks = document.getElementById('mobile-dashboard-links');
+const mobileGuestAuth = document.getElementById('mobile-guest-auth');
+const mobileUserProfile = document.getElementById('mobile-user-profile');
+
+// Mobile Tabs
+const mobileTabMyCourses = document.getElementById('mobile-tab-my-courses');
+const mobileTabProjects = document.getElementById('mobile-tab-projects');
+const mobileTabCommunity = document.getElementById('mobile-tab-community');
+
 // Tab Panels
 const panelMyCourses = document.getElementById('panel-my-courses');
 const panelProjects = document.getElementById('panel-projects');
@@ -83,6 +96,11 @@ function hideAllPanels() {
   tabMyCoursesBtn.classList.remove('active-tab');
   tabProjectsBtn.classList.remove('active-tab');
   tabCommunityBtn.classList.remove('active-tab');
+  
+  // Mobile tab styling reset
+  mobileTabMyCourses.classList.remove('mobile-active');
+  mobileTabProjects.classList.remove('mobile-active');
+  mobileTabCommunity.classList.remove('mobile-active');
 }
 
 function showPanel(tabName) {
@@ -93,16 +111,19 @@ function showPanel(tabName) {
   if (tabName === 'my-courses') {
     panelMyCourses.classList.remove('hidden');
     tabMyCoursesBtn.classList.add('active-tab');
+    mobileTabMyCourses.classList.add('mobile-active');
     dashboardHeroTitle.innerHTML = `⚡ Welcome back, <span class="highlight-text">John Doe</span>!`;
     dashboardHeroSubtitle.textContent = `Your Personal Dashboard for Coding Mastery`;
   } else if (tabName === 'projects') {
     panelProjects.classList.remove('hidden');
     tabProjectsBtn.classList.add('active-tab');
+    mobileTabProjects.classList.add('mobile-active');
     dashboardHeroTitle.innerHTML = `🛠&nbsp; BOLT Interactive Projects`;
     dashboardHeroSubtitle.textContent = `Build real-world apps, parse data structures, and compiler code locally.`;
   } else if (tabName === 'community') {
     panelCommunity.classList.remove('hidden');
     tabCommunityBtn.classList.add('active-tab');
+    mobileTabCommunity.classList.add('mobile-active');
     dashboardHeroTitle.innerHTML = `👥 BOLT Global Community`;
     dashboardHeroSubtitle.textContent = `Check daily streak rankings, join events, and pair-program with peers.`;
   }
@@ -118,6 +139,12 @@ function updateViewMode() {
     dashboardHero.classList.remove('hidden');
     card1Guest.classList.add('hidden');
     card1Dashboard.classList.remove('hidden');
+    
+    // Update Mobile Nav views
+    mobileGuestLinks.classList.add('hidden');
+    mobileDashboardLinks.classList.remove('hidden');
+    mobileGuestAuth.classList.add('hidden');
+    mobileUserProfile.classList.remove('hidden');
     
     heroBanner.classList.remove('guest-mode');
     heroBanner.style.backgroundColor = 'var(--bolt-blue)';
@@ -144,6 +171,12 @@ function updateViewMode() {
     card1Guest.classList.remove('hidden');
     card1Dashboard.classList.add('hidden');
     
+    // Update Mobile Nav views
+    mobileGuestLinks.classList.remove('hidden');
+    mobileDashboardLinks.classList.add('hidden');
+    mobileGuestAuth.classList.remove('hidden');
+    mobileUserProfile.classList.add('hidden');
+    
     heroBanner.classList.add('guest-mode');
     heroBanner.style.backgroundColor = 'var(--bolt-darkblue)';
     
@@ -162,6 +195,25 @@ tabMyCoursesBtn.addEventListener('click', () => showPanel('my-courses'));
 tabProjectsBtn.addEventListener('click', () => showPanel('projects'));
 tabCommunityBtn.addEventListener('click', () => showPanel('community'));
 
+// Bind Mobile Navigation click events
+mobileTabMyCourses.addEventListener('click', () => {
+  showPanel('my-courses');
+  mobileNavPanel.classList.add('hidden');
+});
+mobileTabProjects.addEventListener('click', () => {
+  showPanel('projects');
+  mobileNavPanel.classList.add('hidden');
+});
+mobileTabCommunity.addEventListener('click', () => {
+  showPanel('community');
+  mobileNavPanel.classList.add('hidden');
+});
+
+// Toggle Mobile menu drawer
+mobileMenuToggle.addEventListener('click', () => {
+  mobileNavPanel.classList.toggle('hidden');
+});
+
 brandLogo.addEventListener('click', (e) => {
   e.preventDefault();
   if (isDashboardMode) {
@@ -177,28 +229,30 @@ viewToggle.addEventListener('click', () => {
   updateViewMode();
 });
 
-// Mock Auth buttons to simulate view switch
-document.getElementById('login-btn-guest').addEventListener('click', () => {
+// Mock Auth buttons to simulate view switch (Desktop & Mobile)
+const triggerLogin = () => {
   isDashboardMode = true;
   activeTab = 'my-courses';
   updateViewMode();
-});
-document.getElementById('signup-btn-guest').addEventListener('click', () => {
-  isDashboardMode = true;
-  activeTab = 'my-courses';
-  updateViewMode();
-});
-document.getElementById('get-started-btn').addEventListener('click', () => {
-  isDashboardMode = true;
-  activeTab = 'my-courses';
-  updateViewMode();
-});
-logoutBtn.addEventListener('click', (e) => {
+  mobileNavPanel.classList.add('hidden');
+};
+
+const triggerLogout = (e) => {
   e.preventDefault();
   isDashboardMode = false;
   updateViewMode();
   profileDropdownMenu.classList.add('hidden');
-});
+  mobileNavPanel.classList.add('hidden');
+};
+
+document.getElementById('login-btn-guest').addEventListener('click', triggerLogin);
+document.getElementById('signup-btn-guest').addEventListener('click', triggerLogin);
+document.getElementById('get-started-btn').addEventListener('click', triggerLogin);
+document.getElementById('mobile-login-btn').addEventListener('click', triggerLogin);
+document.getElementById('mobile-signup-btn').addEventListener('click', triggerLogin);
+
+logoutBtn.addEventListener('click', triggerLogout);
+document.getElementById('mobile-logout-btn').addEventListener('click', triggerLogout);
 
 profileDropdownBtn.addEventListener('click', (e) => {
   e.stopPropagation();
